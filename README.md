@@ -69,7 +69,7 @@ told this; it learned it from data.)
 ## Quickstart
 
 ```bash
-git clone https://github.com/[your-handle]/[repo].git
+git clone https://github.com/sgoudarzi/cooling-loop-surrogate.git
 cd [repo]
 pip install -r requirements.txt
 
@@ -95,7 +95,7 @@ T_wall, sigma = models["T_wall"].predict([[900, 0.85, 28]], return_std=True)
 ## Part of a multi-fidelity portfolio
 
 - **3D** — conjugate-heat-transfer cold-plate CFD (high fidelity) → [link]
-- **1D** — thermal-hydraulic loop model (system level, fast) → [link]
+- **1D** — thermal-hydraulic loop model (system level, fast) → https://github.com/sgoudarzi/cooling-loop-1d
 - **ROM** — this surrogate (real-time, uncertainty-aware) → *here*
 
 The 1D model generates the data; this surrogate makes it real-time. Swap the 1D
