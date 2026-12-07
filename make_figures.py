@@ -1,8 +1,8 @@
 """
-make_figures.py — validation figures for the surrogate.
+make_figures.py: validation figures for the surrogate.
 
-  1. parity.png       — surrogate predictions vs. the 1D model on held-out data
-  2. uncertainty.png  — surrogate mean +/- 2 sigma across a sweep, showing the
+  1. parity.png      : surrogate predictions vs. the 1D model on held-out data
+  2. uncertainty.png : surrogate mean +/- 2 sigma across a sweep, showing the
                         confidence band tighten inside the training envelope and
                         widen outside it (the basis for anomaly flagging)
 
@@ -25,7 +25,7 @@ plt.rcParams.update({
 models, report, (Xte, df_te) = train_and_evaluate()
 
 # --------------------------------------------------------------------------
-# Figure 1 — parity: predicted vs. actual on the held-out test set
+# Figure 1: parity: predicted vs. actual on the held-out test set
 # --------------------------------------------------------------------------
 fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.6))
 specs = [("T_wall", "wall temperature  [°C]", "#185FA5"),
@@ -53,7 +53,7 @@ fig.savefig("figures/parity.png")
 plt.close(fig)
 
 # --------------------------------------------------------------------------
-# Figure 2 — predictive uncertainty (sparse-data illustration)
+# Figure 2: predictive uncertainty (sparse-data illustration)
 # --------------------------------------------------------------------------
 # The production surrogate trains on 500 points of a smooth map, so its
 # confidence is uniformly high (a tiny, invisible band). To *show* the GP's

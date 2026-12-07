@@ -1,5 +1,5 @@
 """
-loop1d.py — 1D thermal-hydraulic network model of a single pumped cooling loop.
+loop1d.py: 1D thermal-hydraulic network model of a single pumped cooling loop.
 
 Topology (series loop):
 

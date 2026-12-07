@@ -1,5 +1,5 @@
 """
-rom_surrogate.py — a reduced-order (surrogate) model of the cooling loop.
+rom_surrogate.py: a reduced-order (surrogate) model of the cooling loop.
 
 Trains Gaussian-Process regressors that map operating conditions to
 steady-state performance, learned from samples of the 1D thermal-hydraulic
@@ -116,7 +116,7 @@ if __name__ == "__main__":
 
     # ARD length scales: a large value means the target barely depends on that
     # input. The surrogate recovers the physics -- e.g. R_th is flow-only.
-    print("\nLearned input sensitivity (RBF length scale; large = input ignored):")
+    print("\nLearned input sensitivity (RBF length scale; large = weak or near-linear dependence):")
     print(f"{'target':>8} {'Q_chip':>12} {'pump_speed':>12} {'T_cold_in':>12}")
     for tgt in TARGETS:
         ls = models[tgt].named_steps["gp"].kernel_.k2.length_scale
@@ -128,8 +128,8 @@ if __name__ == "__main__":
     if dt_sol is not None:
         print(f"  1D solver : {dt_sol*1e6:8.2f}  us / solve")
         print(f"  speedup   : {dt_sol/dt_sur:8.0f}x")
-    print("  (vs. a 3D CFD evaluation -- seconds to minutes -- the speedup "
-          "is millions x; that is the point of the ROM.)")
+    print("  (A 3D CFD evaluation takes seconds to minutes per case; that "
+          "comparison is not measured here.)")
 
     joblib.dump(models, "rom_model.joblib")
     print("\nSaved trained surrogate -> rom_model.joblib")

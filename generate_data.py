@@ -1,5 +1,5 @@
 """
-generate_data.py — build the surrogate training set by sampling the 1D model.
+generate_data.py: build the surrogate training set by sampling the 1D model.
 
 Draws random operating points across the envelope (heat load, pump speed,
 coolant inlet temperature), solves the 1D thermal-hydraulic loop at each, and
